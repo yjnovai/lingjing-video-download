@@ -1,0 +1,36 @@
+name: 同步官网安装包
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/sync-downloads.yml', 'scripts/syncDownloads.mjs']
+permissions:
+  contents: write
+  pages: write
+concurrency:
+  group: sync-downloads
+  cancel-in-progress: false
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: 将最新正式版的三个安装包写入首页
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          gh api "repos/$GITHUB_REPOSITORY/releases/latest" | node scripts/syncDownloads.mjs
+          if ! git diff --quiet -- index.html; then
+            git config user.name github-actions
+            git config user.email github-actions@users.noreply.github.com
+            git add index.html
+            git commit -m '同步最新正式版下载入口'
+            git push origin HEAD:main
+          fi
+          # Actions 自带令牌推送后显式重建按分支发布的 GitHub Pages。
+          gh api --method POST "repos/$GITHUB_REPOSITORY/pages/builds"

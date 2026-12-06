@@ -1,45 +1,30 @@
-// 仅展示公开正式版本中的安装包，保留发行页入口以便限流时使用。
-let loading = false;
-async function loadDownloads() {
-  if (loading) return;
-  loading = true;
-  const files = document.querySelector("#files");
-  const status = document.querySelector('#status');
+document.querySelector('#year').textContent = new Date().getFullYear();
+
+// 已打开的页面回到前台时，从官网自身刷新下载区。网络故障时继续使用页面内的直链。
+let refreshing = false;
+async function refreshDownloads() {
+  if (document.hidden || refreshing) return;
+  refreshing = true;
   const controller = new AbortController();
   const timeout = window.setTimeout(() => controller.abort(), 15000);
   try {
-    const response = await fetch('https://api.github.com/repos/yjnovai/lingjing-video-download/releases/latest', {cache: 'no-store', signal: controller.signal});
-    if (response.status === 404) {
-      files.replaceChildren();
-      status.textContent = '首个正式版本尚未发布。';
-      return;
+    const response = await fetch('./index.html', {cache: 'no-store', signal: controller.signal});
+    if (!response.ok) return;
+    const page = new DOMParser().parseFromString(await response.text(), 'text/html');
+    const links = page.querySelectorAll('#files a');
+    const status = page.querySelector('#status');
+    if (links.length === 3 && status) {
+      document.querySelector('#files').replaceChildren(...links);
+      document.querySelector('#status').textContent = status.textContent;
     }
-    if (!response.ok) throw new Error('版本信息暂不可用');
-    const release = await response.json();
-    const packages = release.assets.filter(asset => asset.state === "uploaded" && /\.(dmg|exe|msi|appimage|deb|rpm)$/i.test(asset.name));
-    status.textContent = release.tag_name + (packages.length ? ' · 正式版' : ' · 此版本尚未提供安装包。');
-    const links = [];
-    for (const asset of packages) {
-      const link = document.createElement('a');
-      link.href = asset.browser_download_url;
-      if (/macos-(arm64|aarch64)\.dmg$/i.test(asset.name)) link.textContent = 'macOS · Apple 芯片';
-      else if (/macos-(x64|x86_64)\.dmg$/i.test(asset.name)) link.textContent = 'macOS · Intel';
-      else if (/windows-x64.*\.(exe|msi)$/i.test(asset.name)) link.textContent = 'Windows · x64';
-      else link.textContent = asset.name;
-      links.push(link);
-    }
-    files.replaceChildren(...links);
   } catch {
-    files.replaceChildren();
-    status.textContent = '暂时无法读取版本信息，请前往发行页下载。';
+    // 当前页面已包含上一次发布成功的版本和安装包。
   } finally {
     window.clearTimeout(timeout);
-    loading = false;
+    refreshing = false;
   }
 }
-loadDownloads();
-
-document.querySelector('#year').textContent = new Date().getFullYear();
-// 长时间打开的页面回到前台时，从公开正式版重新读取版本和附件。
-document.addEventListener('visibilitychange', () => { if (!document.hidden) loadDownloads(); });
-window.setInterval(() => { if (!document.hidden) loadDownloads(); }, 15 * 60 * 1000);
+document.addEventListener('visibilitychange', refreshDownloads);
+window.setInterval(refreshDownloads, 15 * 60 * 1000);
+// 兼容部署期间仍命中旧 HTML 的访客。
+if (!document.querySelector('#files a')) refreshDownloads();
