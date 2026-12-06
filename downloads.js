@@ -5,8 +5,10 @@ async function loadDownloads() {
   loading = true;
   const files = document.querySelector("#files");
   const status = document.querySelector('#status');
+  const controller = new AbortController();
+  const timeout = window.setTimeout(() => controller.abort(), 15000);
   try {
-    const response = await fetch('https://api.github.com/repos/yjnovai/lingjing-video-download/releases/latest', {cache:'no-store'});
+    const response = await fetch('https://api.github.com/repos/yjnovai/lingjing-video-download/releases/latest', {cache: 'no-store', signal: controller.signal});
     if (response.status === 404) {
       files.replaceChildren();
       status.textContent = '首个正式版本尚未发布。';
@@ -15,7 +17,7 @@ async function loadDownloads() {
     if (!response.ok) throw new Error('版本信息暂不可用');
     const release = await response.json();
     const packages = release.assets.filter(asset => asset.state === "uploaded" && /\.(dmg|exe|msi|appimage|deb|rpm)$/i.test(asset.name));
-    status.textContent = packages.length ? release.tag_name + ' · 正式版' : '此版本尚未提供安装包。';
+    status.textContent = release.tag_name + (packages.length ? ' · 正式版' : ' · 此版本尚未提供安装包。');
     const links = [];
     for (const asset of packages) {
       const link = document.createElement('a');
@@ -31,6 +33,7 @@ async function loadDownloads() {
     files.replaceChildren();
     status.textContent = '暂时无法读取版本信息，请前往发行页下载。';
   } finally {
+    window.clearTimeout(timeout);
     loading = false;
   }
 }

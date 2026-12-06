@@ -12,6 +12,10 @@
 
 访问[聆境视频下载官网](https://yjnovai.github.io/lingjing-video-download/)查看当前正式版本的安装包。
 
+支持 Windows x64，以及运行 macOS 12 或更新系统的 Apple 芯片和 Intel Mac。自 v0.1.1 起，安装包内置视频解析、下载及音视频处理工具。安装完成后即可粘贴链接开始使用。
+
+软件启动时自动检查更新，也可在「关于」页手动检查。更新包通过签名校验后，聆境会等待下载队列空闲，再提示安装。使用 v0.1.0 的用户需手动下载一次新版本。
+
 前往[官方发行页](https://github.com/yjnovai/lingjing-video-download/releases)，选择最新正式版本，在 **Assets** 中下载适合自己操作系统和处理器的安装包。
 
 本仓库用于维护聆境下载官网和发布桌面安装包。官网的下载列表随正式版本更新。
