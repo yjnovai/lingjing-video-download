@@ -10,17 +10,18 @@
 <body>
   <header>
     <a class="brand" href="./"><img src="assets/app-icon.webp" width="32" height="32" alt="">聆境</a>
-    <nav aria-label="主导航"><a href="#screens">界面预览</a><a href="https://github.com/yjnovai/lingjing-video-download/releases">版本记录 ↗</a></nav>
+    <nav aria-label="主导航"><a href="#screens">软件介绍</a><a href="#downloads">下载</a><a href="https://github.com/yjnovai/lingjing-video-download/releases">版本记录 ↗</a></nav>
   </header>
   <main>
-    <section id="downloads">
-      <div><h1>聆境视频下载器</h1><p>粘贴视频链接，或直接搜索 YouTube、哔哩哔哩。<br>选好画质和保存位置，就可以加入下载列表。</p></div>
-      <div class="install"><div id="files"></div><p id="status" role="status">正在读取安装包…</p><a href="https://github.com/yjnovai/lingjing-video-download/releases">查看全部版本 ↗</a></div>
+    <section class="intro">
+      <div class="intro-copy"><img class="app-icon" src="assets/app-icon.webp" alt=""><h1>聆境视频下载器</h1><p>在电脑上搜索、解析和保存视频。粘贴网页链接，选好画质，下载进度就在同一个窗口里。</p><a class="primary" href="#downloads">选择安装包 ↓</a></div>
+      <a class="window" href="assets/home.png" aria-label="打开视频下载页原图"><img src="assets/home.png" alt="聆境下载页，左侧是任务导航，右侧可输入链接或搜索关键词"></a>
     </section>
-    <section id="screens" aria-label="应用界面预览">
-      <figure><a href="assets/home.png" aria-label="查看视频下载界面原图"><img src="assets/home.png" alt="聆境的视频下载页，包含链接与关键词输入框、平台选择和下载列表"></a><figcaption><strong>视频下载</strong><span>在同一个输入框中粘贴链接或输入关键词。</span></figcaption></figure>
-      <figure><a href="assets/settings.png" aria-label="查看设置界面原图"><img src="assets/settings.png" loading="lazy" alt="聆境的设置页，包含下载偏好和存储设置"></a><figcaption><strong>下载设置</strong><span>设置常用下载选项，指定文件的保存目录。</span></figcaption></figure>
+    <section id="screens" class="details">
+      <div class="description"><h2>从链接到本地文件</h2><h3>找视频</h3><p>在 YouTube 和哔哩哔哩之间切换，输入关键词搜索。手上已有视频地址、M3U8 播放列表或 MP4 直链时，直接粘贴即可解析。</p><h3>选画质，排队下载</h3><p>按视频提供的清晰度选择画质，保存为 MP4 或 MKV。多个视频可以排队下载，完成后从记录中打开文件。</p><h3>记住下载习惯</h3><p>在设置中指定默认目录、画质和同时下载的任务数，下次添加视频时沿用。</p></div>
+      <figure><a class="window" href="assets/settings.png"><img loading="lazy" src="assets/settings.png" alt="下载设置，点击查看原图"></a><figcaption>下载偏好与存储设置</figcaption></figure>
     </section>
+    <section id="downloads"><h2>下载聆境</h2><p>Mac 用户可在苹果菜单的「关于本机」中查看芯片或处理器。</p><div id="files"></div><p id="status" role="status">正在读取安装包…</p><a href="https://github.com/yjnovai/lingjing-video-download/releases">查看所有发行版本 ↗</a></section>
   </main>
   <script src="downloads.js" defer></script>
 </body>

@@ -14,7 +14,10 @@ async function loadDownloads() {
     for (const asset of packages) {
       const link = document.createElement('a');
       link.href = asset.browser_download_url;
-      link.textContent = asset.name.endsWith('-macOS-arm64.dmg') ? '下载 macOS 版（Apple 芯片）' : asset.name;
+      if (/macos-(arm64|aarch64)\.dmg$/i.test(asset.name)) link.textContent = 'macOS · Apple 芯片';
+      else if (/macos-(x64|x86_64)\.dmg$/i.test(asset.name)) link.textContent = 'macOS · Intel';
+      else if (/windows-x64.*\.(exe|msi)$/i.test(asset.name)) link.textContent = 'Windows · x64';
+      else link.textContent = asset.name;
       document.querySelector('#files').append(link);
     }
   } catch {
