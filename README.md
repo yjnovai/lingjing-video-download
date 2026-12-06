@@ -10,6 +10,8 @@
 
 ## 下载
 
+访问[聆境视频下载官网](https://yjnovai.github.io/lingjing-video-download/)查看当前正式版本的安装包。
+
 前往[官方发行页](https://github.com/yjnovai/lingjing-video-download/releases)，选择最新正式版本，在 **Assets** 中下载适合自己操作系统和处理器的安装包。
 
 本仓库用于维护聆境下载官网和发布桌面安装包。官网的下载列表随正式版本更新。
