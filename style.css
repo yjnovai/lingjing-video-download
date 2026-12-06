@@ -1,0 +1,16 @@
+:root { color-scheme:light; font-family:"PingFang SC","Microsoft YaHei",sans-serif; color:#202438; background:#f7f8fc }
+* { box-sizing:border-box }
+body { margin:0 auto; max-width:1160px; padding:0 clamp(20px,6vw,76px) 60px }
+header { display:flex; justify-content:space-between; align-items:center; gap:12px; min-height:78px; border-bottom:1px solid #d6dae5 }
+a { color:#433da3; text-underline-offset:4px }
+.hero { display:grid; grid-template-columns:1.1fr 1fr; align-items:center; gap:32px; padding:clamp(44px,8vw,100px) 0 }
+h1 { font-size:clamp(44px,6.3vw,80px); line-height:1.13; letter-spacing:-.055em; margin:0 }
+p { line-height:1.8; color:#535a70 }
+.button { display:inline-block; padding:13px 23px; margin-top:12px; border-radius:12px; background:#4943af; color:white; text-decoration:none; font-weight:bold }
+.art { display:grid; place-items:center; aspect-ratio:1.25; border-radius:36px; background:repeating-radial-gradient(ellipse at 50% 70%,transparent 0 22px,#ffffff60 23px 24px),linear-gradient(145deg,#cadfff,#d4c7fc 65%,#b3bbee) }
+.art img { width:45%; filter:drop-shadow(0 20px 18px #55598d44) }
+#downloads { border-top:1px solid #cbd0df; padding-top:24px }
+#files a { display:block; overflow-wrap:anywhere; margin:12px 0 }
+a:focus-visible { outline:3px solid #615ad0; outline-offset:4px }
+a:hover { text-decoration:underline }
+@media(max-width:620px) { .hero { grid-template-columns:1fr } .art { aspect-ratio:2.5 } .art img { width:23% } }

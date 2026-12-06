@@ -1,0 +1,7 @@
+{
+  "name": "lingjing-download-site",
+  "private": true,
+  "scripts": {
+    "build": "node --check downloads.js && mkdir -p dist/assets && cp index.html style.css downloads.js dist/ && cp assets/app-icon.webp dist/assets/"
+  }
+}
