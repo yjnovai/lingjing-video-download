@@ -10,11 +10,11 @@ async function loadDownloads() {
     if (!response.ok) throw new Error('版本信息暂不可用');
     const release = await response.json();
     const packages = release.assets.filter(asset => /\.(dmg|exe|msi|appimage|deb|rpm)$/i.test(asset.name));
-    status.textContent = packages.length ? release.tag_name + ' · 请选择适合自己电脑的安装包。' : '此版本尚未提供安装包。';
+    status.textContent = packages.length ? release.tag_name + ' · 正式版' : '此版本尚未提供安装包。';
     for (const asset of packages) {
       const link = document.createElement('a');
       link.href = asset.browser_download_url;
-      link.textContent = asset.name + ' ↓';
+      link.textContent = asset.name.endsWith('-macOS-arm64.dmg') ? '下载 macOS 版（Apple 芯片）' : asset.name;
       document.querySelector('#files').append(link);
     }
   } catch {

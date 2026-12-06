@@ -1,21 +1,27 @@
 <!doctype html>
 <html lang="zh-CN">
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>聆境视频下载器 · 官方下载</title>
-<link rel="icon" href="assets/app-icon.webp">
-<link rel="stylesheet" href="style.css">
-<header><strong>聆境视频下载器</strong><a href="https://github.com/yjnovai/lingjing-video-download/releases">版本记录 ↗</a></header>
-<main>
-<section class="hero">
-<div><h1>把喜欢的视频<br>存进电脑。</h1>
-<p>用聆境解析视频链接，选择清晰度，<br>在同一个队列里管理下载。</p>
-<a class="button" href="#downloads">获取聆境 ↓</a></div>
-<div class="art"><img src="assets/app-icon.webp" alt="聆境应用图标"></div>
-</section>
-<section id="downloads"><h2>下载安装包</h2>
-<p id="status" role="status">可在公开发行页查看版本与安装包。</p>
-<div id="files"></div><a href="https://github.com/yjnovai/lingjing-video-download/releases">前往 GitHub Releases ↗</a></section>
-</main>
-<script src="downloads.js" defer></script>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>聆境视频下载器 · 官方下载</title>
+  <link rel="icon" href="assets/app-icon.webp">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <a class="brand" href="./"><img src="assets/app-icon.webp" width="32" height="32" alt="">聆境</a>
+    <nav aria-label="主导航"><a href="#screens">界面预览</a><a href="https://github.com/yjnovai/lingjing-video-download/releases">版本记录 ↗</a></nav>
+  </header>
+  <main>
+    <section id="downloads">
+      <div><h1>聆境视频下载器</h1><p>粘贴视频链接，或直接搜索 YouTube、哔哩哔哩。<br>选好画质和保存位置，就可以加入下载列表。</p></div>
+      <div class="install"><div id="files"></div><p id="status" role="status">正在读取安装包…</p><a href="https://github.com/yjnovai/lingjing-video-download/releases">查看全部版本 ↗</a></div>
+    </section>
+    <section id="screens" aria-label="应用界面预览">
+      <figure><a href="assets/home.png" aria-label="查看视频下载界面原图"><img src="assets/home.png" alt="聆境的视频下载页，包含链接与关键词输入框、平台选择和下载列表"></a><figcaption><strong>视频下载</strong><span>在同一个输入框中粘贴链接或输入关键词。</span></figcaption></figure>
+      <figure><a href="assets/settings.png" aria-label="查看设置界面原图"><img src="assets/settings.png" loading="lazy" alt="聆境的设置页，包含下载偏好和存储设置"></a><figcaption><strong>下载设置</strong><span>设置常用下载选项，指定文件的保存目录。</span></figcaption></figure>
+    </section>
+  </main>
+  <script src="downloads.js" defer></script>
+</body>
 </html>
