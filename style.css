@@ -36,3 +36,7 @@ a:focus-visible {outline:3px solid #3963a2;outline-offset:4px}
 details {margin-top:20px;border-top:1px solid #acbacb88;padding-top:14px;max-width:65ch}
 summary {width:fit-content;cursor:pointer;font-weight:600}
 details p {margin-top:8px;font-size:14px}
+footer {display:flex;align-items:center;justify-content:space-between;gap:24px;margin-top:46px;padding:24px 0;border-top:1px solid #b6c0cc}
+footer img {display:block;background:white}
+footer figure {text-align:center}
+footer p,footer figcaption {font-size:13px}
