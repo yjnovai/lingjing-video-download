@@ -1,4 +1,4 @@
-name: 发布聆境安装包
+name: 验证并发布 Windows 安装包
 on:
   push:
     branches: [publish-v0.1.0]
@@ -6,11 +6,34 @@ permissions:
   contents: write
 jobs:
   publish:
-    runs-on: ubuntu-latest
+    runs-on: windows-latest
     steps:
       - uses: actions/checkout@v4
-      - name: 发布 macOS 安装包
+      - name: 安装并启动聆境
+        shell: pwsh
+        run: |
+          $folder = Join-Path $env:RUNNER_TEMP "LingJing"
+          $installer = Start-Process .\LingJing-0.1.0-Windows-x64-setup.exe -ArgumentList "/S","/D=$folder" -Wait -PassThru
+          if ($installer.ExitCode -ne 0) { throw "安装程序返回 $($installer.ExitCode)" }
+          $exe = Get-Item "$folder/lingjing-downloader.exe" -ErrorAction Stop
+          $app = Start-Process $exe.FullName -PassThru
+          try {
+            $ready = $false
+            for ($i = 0; $i -lt 30; $i++) {
+              Start-Sleep -Seconds 1
+              $app.Refresh()
+              if ($app.HasExited) { throw "应用提前退出" }
+              if ($app.MainWindowHandle -ne 0) { $ready = $true; break }
+            }
+            if (!$ready) { throw "未检测到主窗口" }
+          } finally {
+            if (!$app.HasExited) { $app.Kill() }
+          }
+      - name: 发布至正式版本
+        shell: pwsh
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
+          gh release upload v0.1.0 LingJing-0.1.0-Windows-x64-setup.exe
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           gh release edit v0.1.0 --notes-file release-notes.md
