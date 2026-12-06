@@ -13,4 +13,4 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh release create v0.1.0 LingJing-0.1.0-macOS-arm64.dmg --target 479cf9e48045639738074583ef61b9f57c13cda0 --title '聆境视频下载器 v0.1.0' --notes-file release-notes.md
+          gh release upload v0.1.0 LingJing-0.1.0-macOS-x64.dmg
