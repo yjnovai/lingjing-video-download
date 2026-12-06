@@ -1,0 +1,16 @@
+name: 发布聆境安装包
+on:
+  push:
+    branches: [publish-v0.1.0]
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: 发布 macOS 安装包
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create v0.1.0 LingJing-0.1.0-macOS-arm64.dmg --target 479cf9e48045639738074583ef61b9f57c13cda0 --title '聆境视频下载器 v0.1.0' --notes-file release-notes.md
